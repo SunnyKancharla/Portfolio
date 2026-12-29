@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Karthik Reddy Kancharla, Game Designer</title>
+<meta name="description" content="Game designer in Hyderabad. Four games: Whip Away, live on Google Play, plus Wreckless Riders, Settlement Smith and Testing Playground.">
+<meta name="theme-color" content="#08080d">
+<meta property="og:title" content="Karthik Reddy Kancharla, Game Designer">
+<meta property="og:description" content="Four games, including Whip Away, live on Google Play.">
+<meta property="og:type" content="website">
+<!-- Link previews need a full address. Once the site is live, replace YOUR-SITE below. -->
+<meta property="og:image" content="https://YOUR-SITE/media/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2308080d'/%3E%3Cpath d='M29 16q-9-11-19-2L3 8v16l7-6q10 9 19-2z' fill='%23ffc400'/%3E%3Ccircle cx='22.500' cy='14.500' r='2' fill='%2308080d'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/barlow.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fonts/spacegrotesk.woff" as="font" type="font/woff" crossorigin>
+<style>
+@font-face{font-family:Barlow;src:url(fonts/barlow.woff) format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:Grotesk;src:url(fonts/spacegrotesk.woff) format("woff");font-weight:700;font-display:swap}
+:root{--bg:#08080d;--fg:#f3f3f7;--c:#f3f3f7;--now:#f3f3f7;--gut:clamp(20px,5vw,84px);--bar:72px;--head:Barlow,"Arial Narrow",Arial,sans-serif;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg);overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:var(--bar);-webkit-text-size-adjust:100%}
+body{color:var(--fg);font:700 19px/1.5 Grotesk,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+#fish{position:fixed;inset:0;width:100%;height:100lvh;z-index:-1}
+h1,h2,h3{font-family:var(--head);font-weight:700;line-height:.95;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(54px,min(7.6vw,13vh),124px)}
+h2{font-size:clamp(54px,min(7vw,13.5vh),116px)}
+h3{font-size:30px;line-height:1.1;letter-spacing:0}
+p,li,dd{text-wrap:pretty}
+a{color:inherit}
+:focus-visible{outline:4px solid var(--fg);outline-offset:4px;border-radius:4px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:9;background:var(--bg);padding:10px 16px}
+header{position:fixed;inset:0 0 auto;z-index:3;height:var(--bar);display:flex;justify-content:space-between;align-items:center;gap:20px;padding:0 var(--gut)}
+header::before{content:"";position:absolute;inset:0 0 -26px;z-index:-1;background:linear-gradient(var(--bg) 58%,transparent);pointer-events:none}
+header a{text-decoration:none;padding:10px 0}
+header a:hover{color:var(--now)}
+.me{font:700 24px/1 var(--head)}
+nav{display:flex;gap:clamp(16px,2.6vw,38px);font-size:18px}
+
+section,article{position:relative;padding:calc(var(--bar) + 24px) var(--gut) 130px;display:grid;gap:48px;align-items:center}
+.say{position:relative}
+.role{font:700 clamp(28px,min(3vw,5.4vh),46px)/1.1 var(--head);margin-top:12px}
+.list{list-style:none;padding:0;margin-top:clamp(20px,3.6vh,38px);border-top:4px solid var(--fg)}
+.list a{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 18px;padding:clamp(8px,1.35vh,14px) 0;border-bottom:4px solid var(--fg);text-decoration:none}
+.list a:hover b{color:var(--c)}
+.list b{font:700 clamp(25px,min(2.5vw,4.4vh),38px)/1.05 var(--head)}
+.state{display:inline-block;background:var(--c);color:#0b0b10;padding:5px 12px;font-size:17px;line-height:1.3;border-radius:4px}
+article .state{font-size:clamp(19px,1.6vw,24px);padding:8px 16px}
+article h2{margin-top:18px}
+.kind{margin-top:16px}
+.lead{font-size:clamp(22px,min(1.9vw,3.4vh),29px);line-height:1.3;margin-top:18px}
+.say ul{list-style:none;padding:0;margin-top:18px;display:grid;gap:10px}
+.say li{padding-left:26px;position:relative}
+.say:not(.top) li::before{content:"";position:absolute;left:0;top:.45em;width:12px;height:12px;border-radius:50%;background:var(--c)}
+.btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:58px;padding:0 26px;background:var(--fg);color:#0b0b10;border:4px solid var(--fg);border-radius:6px;font-size:19px;text-decoration:none;transition:background .15s,border-color .15s,color .15s}
+.btn.line{background:var(--bg);color:var(--fg)}
+.btn:hover{background:var(--c);border-color:var(--c);color:#0b0b10}
+
+.media{perspective:1200px;display:grid;place-items:center;padding:4% 0}
+.card{display:block;position:relative;border-radius:12px;overflow:hidden;background:#15151d;box-shadow:0 0 90px color-mix(in srgb,var(--c) 34%,transparent),0 20px 50px #000a}
+.card img{display:block;width:100%;height:100%;object-fit:cover}
+.card[data-video]::after{content:"";position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;background:var(--fg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.5z' fill='%230b0b10'/%3E%3C/svg%3E") center/42px no-repeat;transition:background-color .15s}
+.card:hover::after{background-color:var(--c)}
+.fan{--w:min(29vw,190px);display:grid;place-items:center;width:calc(var(--w)*2.85);transform-style:preserve-3d;transform:rotateX(calc(var(--p,0)*18deg - var(--my,0)*5deg)) rotateY(calc(var(--mx,0)*10deg))}
+.fan .card{grid-area:1/1;width:var(--w);aspect-ratio:9/16;transform:translate3d(calc(var(--i)*92%),0,calc(var(--i)*var(--i)*-70px)) rotateY(calc(var(--i)*-18deg));z-index:calc(2 - var(--i)*var(--i))}
+.fan.tall .card{aspect-ratio:382/850}
+.wide{display:grid;gap:14px;grid-template-columns:repeat(2,1fr);width:100%;transform:rotateX(calc(var(--p,0)*18deg - var(--my,0)*5deg)) rotateY(calc(var(--mx,0)*10deg - 5deg))}
+.wide .card{aspect-ratio:16/10}
+.wide .card img{position:absolute;inset:0}
+.wide .card:first-child{grid-column:1/-1}
+.space{height:26svh}
+
+.jobs,dl{display:grid;gap:36px 56px;margin-top:34px}
+.work .say>h2:not(:first-child){margin-top:84px}
+.when{margin-top:8px}
+dt{font:700 30px/1.1 var(--head)}
+dd{margin:8px 0 0}
+.mail{display:inline-block;font:700 clamp(22px,min(2.9vw,8vh),54px)/1.1 var(--head);margin-top:26px;text-decoration-thickness:4px;text-underline-offset:.16em;overflow-wrap:anywhere}
+.end p{margin-top:18px}
+
+/* The scroll prompt. Always says what comes next. */
+#next{position:fixed;left:50%;bottom:22px;z-index:4;transform:translateX(-50%);display:flex;align-items:center;gap:16px;min-height:68px;padding:0 14px 0 28px;background:var(--fg);color:#0b0b10;border-radius:10px;font-size:22px;line-height:1.15;text-decoration:none;white-space:nowrap;box-shadow:0 0 60px color-mix(in srgb,var(--c) 45%,transparent)}
+#next[hidden]{display:none}
+#next i{width:44px;height:44px;border-radius:6px;background:var(--c) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b0b10' stroke-width='3.4'%3E%3Cpath d='M12 4v15M5 12.500l7 7 7-7'/%3E%3C/svg%3E") center/28px no-repeat;animation:nod 1.3s ease-in-out infinite}
+@keyframes nod{0%,100%{transform:translateY(-5px)}50%{transform:translateY(5px)}}
+#pause{position:fixed;right:clamp(12px,2vw,28px);bottom:34px;z-index:4;width:44px;height:44px;border-radius:6px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23f3f3f7'%3E%3Cpath d='M6 5h4.500v14H6zM13.500 5H18v14h-4.500z'/%3E%3C/svg%3E") center/26px no-repeat}
+#pause[aria-pressed=true]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23f3f3f7'%3E%3Cpath d='M8 5v14l11-7z'/%3E%3C/svg%3E")}
+
+/* Cursor: a dot with four corners that lock onto whatever can be clicked */
+.aim,.aim *{cursor:none!important}
+.aim video{cursor:auto!important}
+#dot,#aim{position:fixed;left:0;top:0;z-index:99;pointer-events:none;display:none}
+.aim #dot,.aim #aim{display:block}
+.aim.away #dot,.aim.away #aim{display:none}
+#dot{width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #08080d,0 0 18px 4px var(--now)}
+#aim{--l:14px;filter:drop-shadow(0 0 1px #08080d) drop-shadow(0 0 6px var(--now));
+ background:linear-gradient(#fff,#fff) 0 0/var(--l) 3px,linear-gradient(#fff,#fff) 0 0/3px var(--l),linear-gradient(#fff,#fff) 100% 0/var(--l) 3px,linear-gradient(#fff,#fff) 100% 0/3px var(--l),linear-gradient(#fff,#fff) 0 100%/var(--l) 3px,linear-gradient(#fff,#fff) 0 100%/3px var(--l),linear-gradient(#fff,#fff) 100% 100%/var(--l) 3px,linear-gradient(#fff,#fff) 100% 100%/3px var(--l);background-repeat:no-repeat}
+
+@media(min-width:960px){
+ section,article{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6vw;min-height:100vh}
+ article{margin-top:22vh}
+ .fan{--w:min(14.5vw,31vh,290px)}
+ .fan.tall{--w:min(13.500vw,27vh,265px)}
+ .wide{width:min(100%,86vh)}
+ .work{grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:start;margin-top:22vh}
+ .end{margin-top:22vh}
+ .jobs,dl{grid-template-columns:1fr 1fr}
+}
+@media(max-width:959px){
+ .top,.end .say{order:1}
+ .hero .space,.end .space{order:0}
+ .work .space{height:10svh}
+ article{margin-top:12svh}
+ .me{display:none}header{justify-content:flex-end}
+ #next{left:0;right:0;bottom:0;transform:none;border-radius:0;justify-content:space-between;font-size:19px;min-height:64px;padding:0 var(--gut);padding-bottom:env(safe-area-inset-bottom);white-space:normal}
+ #next i{flex:none}
+ #pause{left:calc(var(--gut) - 9px);right:auto;top:14px;bottom:auto;background-color:transparent}
+ body{font-size:18px}
+ .hero{gap:10px;padding-top:calc(var(--bar) + 4px);padding-bottom:84px}
+ .hero h1{font-size:clamp(46px,13.4vw,96px)}
+ .hero .space{height:16svh}
+ .role{margin-top:8px;font-size:27px}
+ .list{margin-top:14px}.list b{font-size:24px}.list .state{font-size:15px;padding:4px 9px}
+}
+@media(max-width:959px) and (max-height:760px){.hero .space{height:6svh}}
+@media(min-width:960px) and (max-height:740px){
+ body{font-size:17px}
+ section,article{padding-top:calc(var(--bar) + 4px);padding-bottom:88px}
+ h2{font-size:min(5.6vw,10.5vh)}h1{font-size:min(7vw,12vh)}
+ article h2{margin-top:10px}.kind,.lead{margin-top:9px}.say ul{margin-top:12px;gap:6px}.list{margin-top:14px}
+ .btns{margin-top:16px}.btn{min-height:50px}
+ #next{bottom:10px;min-height:56px;font-size:19px}#next i{width:38px;height:38px}#pause{bottom:16px}
+}
+
+dialog{border:0;padding:0;margin:auto;max-width:100vw;max-height:100dvh;width:100vw;height:100dvh;background:var(--bg);color:var(--fg)}
+dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px clamp(16px,3vw,36px);min-height:72px}
+.bar h2{font-size:32px}
+.bar button{min-height:48px;padding:0 18px;background:var(--fg);color:#0b0b10;border-radius:6px}
+#stage{display:grid;place-items:center;min-height:0;padding:0 clamp(8px,3vw,36px)}
+#stage>*{max-width:100%;max-height:100%;border-radius:8px;min-height:0;object-fit:contain}
+#stage video{width:100%;height:100%}
+#cap{text-align:center;line-height:1.25}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+<script src="main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#whip-away">Skip to the games</a>
+<canvas id="fish" aria-hidden="true"></canvas>
+<header>
+ <a class="me" href="#home">Karthik Reddy Kancharla</a>
+ <nav aria-label="Main"><a href="#whip-away">Games</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+</header>
+<main>
+<section class="hero" id="home" data-shape="galaxy" data-color="#f3f3f7" data-next="Scroll down to see all 4 games">
+ <div class="say top">
+  <h1>Karthik Reddy Kancharla</h1>
+  <p class="role">Game designer. I have made 4 games.</p>
+  <ol class="list">
+   <li style="--c:#ffc400;padding:0"><a href="#whip-away"><b>Whip Away</b><span class="state">Live on Google Play</span></a></li>
+   <li style="--c:#ff5a26;padding:0"><a href="#wreckless-riders"><b>Wreckless Riders</b><span class="state">In closed testing</span></a></li>
+   <li style="--c:#4c93ff;padding:0"><a href="#settlement-smith"><b>Settlement Smith</b><span class="state">Playable, not released</span></a></li>
+   <li style="--c:#1fc780;padding:0"><a href="#testing-playground"><b>Testing Playground</b><span class="state">Playable experience, not released</span></a></li>
+  </ol>
+ </div>
+ <div class="space" data-anchor></div>
+</section>
+
+<article id="whip-away" style="--c:#ffc400" data-shape="orbits" data-color="#ffc400" data-next="Scroll for game 2 of 4: Wreckless Riders">
+ <div class="say">
+  <p class="state">Live on Google Play</p>
+  <h2>Whip Away</h2>
+  <p class="kind">One-tap arcade platformer. Solo designer and developer.</p>
+  <p class="lead">One tap releases the ball from orbit. I built every level around that single decision.</p>
+  <ul><li>I made a level editor in Unity to lay out anchors, test routes and tune the timing.</li><li>Finishing a level with fewer deaths earns more stars.</li></ul>
+  <div class="btns"><a class="btn" href="https://play.google.com/store/apps/details?id=com.madebysunny.WhipAway">Get it on Google Play</a><button class="btn line" data-open="wa" type="button">Watch the trailer</button></div>
+ </div>
+ <div class="media">
+   <div class="wide" data-anchor>
+    <a class="card" data-g="wa" data-video data-cap="Game trailer" href="media/whip-away.mp4"><img decoding="async" loading="lazy" width="960" height="600" src="media/wa-poster.webp" alt="Play the Whip Away trailer"></a>
+    <a class="card" data-g="wa" data-cap="Editing a level" href="media/wa-editor-2.webp"><img decoding="async" loading="lazy" width="560" height="413" src="media/wa-editor-2-s.webp" alt="The level editor with anchors, hazards and a previewed launch path"></a>
+    <a class="card" data-g="wa" data-cap="Level editor with a new level open" href="media/wa-editor-1.webp"><img decoding="async" loading="lazy" width="560" height="369" src="media/wa-editor-1-s.webp" alt="The level editor with a new, empty level"></a>
+    <span hidden><a data-g="wa" data-cap="Editor tools made for faster level design" href="media/wa-tools.webp">Editor tools</a><a data-g="wa" data-cap="The ball orbiting an anchor" href="media/wa-cover.webp">The ball orbiting an anchor</a></span>
+   </div>
+ </div>
+</article>
+
+<article id="wreckless-riders" style="--c:#ff5a26" data-shape="race" data-color="#ff5a26" data-next="Scroll for game 3 of 4: Settlement Smith">
+ <div class="say">
+  <p class="state">In closed testing</p>
+  <h2>Wreckless Riders</h2>
+  <p class="kind">Endless motorcycle runner for Android.</p>
+  <p class="lead">Swerve, jump and duck through six worlds, with 14 riders and 34 bikes to unlock.</p>
+  <ul><li>When a jump goes wrong, time slows and one swipe decides it.</li><li>Every run is a new random route, and there is always a way through.</li></ul>
+  <div class="btns"><button class="btn" data-open="wr" type="button">See 8 screenshots</button></div>
+ </div>
+ <div class="media">
+   <div class="fan" data-anchor>
+    <a class="card" style="--i:-1" data-g="wr" data-cap="Winding roads through Redwood Canyon" href="media/wr-2.webp"><img decoding="async" loading="lazy" width="720" height="1280" src="media/wr-2-s.webp" srcset="media/wr-2-s.webp 360w,media/wr-2.webp 720w" sizes="(min-width:960px) 17vw,30vw" alt="Rider heading into a looping canyon road"></a>
+    <a class="card" style="--i:0" data-g="wr" data-cap="The starting rider and bike" href="media/wr-1.webp"><img decoding="async" loading="lazy" width="720" height="1280" src="media/wr-1-s.webp" srcset="media/wr-1-s.webp 360w,media/wr-1.webp 720w" sizes="(min-width:960px) 17vw,30vw" alt="Wreckless Riders title art with a rider on a red motorcycle"></a>
+    <a class="card" style="--i:1" data-g="wr" data-cap="Sliding past a giant saw in Neon Heights" href="media/wr-5.webp"><img decoding="async" loading="lazy" width="720" height="1280" src="media/wr-5-s.webp" srcset="media/wr-5-s.webp 360w,media/wr-5.webp 720w" sizes="(min-width:960px) 17vw,30vw" alt="Rider sliding around a giant saw blade in a neon city"></a>
+    <span hidden><a data-g="wr" data-cap="Dodging a jet in slow motion" href="media/wr-3.webp">Dodging a jet in slow motion</a><a data-g="wr" data-cap="The road collapses, so swipe down" href="media/wr-4.webp">The road collapses, so swipe down</a><a data-g="wr" data-cap="Eight of the 34 bikes" href="media/wr-6.webp">Eight of the 34 bikes</a><a data-g="wr" data-cap="Riding a dragon on Frostpeak Pass" href="media/wr-7.webp">Riding a dragon on Frostpeak Pass</a><a data-g="wr" data-cap="Leaping a huge gap" href="media/wr-8.webp">Leaping a huge gap</a></span>
+   </div>
+ </div>
+</article>
+
+<article id="settlement-smith" style="--c:#4c93ff" data-shape="rows" data-color="#4c93ff" data-next="Scroll for game 4 of 4: Testing Playground">
+ <div class="say">
+  <p class="state">Playable, not released</p>
+  <h2>Settlement Smith</h2>
+  <p class="kind">Match-3 puzzle game. Solo designer and developer.</p>
+  <p class="lead">Pick a move, then watch how one match changes the options on the board.</p>
+  <ul><li>Can you spot your next move while the first match clears? That’s a useful test of how easy the board is to read.</li></ul>
+  <div class="btns"><button class="btn" data-open="ss" type="button">Watch gameplay</button></div>
+ </div>
+ <div class="media">
+   <div class="fan tall" data-anchor>
+    <a class="card" style="--i:0" data-g="ss" data-video data-cap="Gameplay" href="media/settlement-smith.mp4"><img decoding="async" loading="lazy" width="382" height="850" src="media/ss-poster.webp" alt="Play the Settlement Smith gameplay video"></a>
+    <a class="card" style="--i:-1" data-g="ss" data-cap="Main menu" href="media/ss-1.webp"><img decoding="async" loading="lazy" width="600" height="1333" src="media/ss-1-s.webp" srcset="media/ss-1-s.webp 360w,media/ss-1.webp 600w" sizes="(min-width:960px) 15vw,30vw" alt="Settlement Smith main menu with a blacksmith at an anvil"></a>
+    <a class="card" style="--i:1" data-g="ss" data-cap="Level map" href="media/ss-4.webp"><img decoding="async" loading="lazy" width="600" height="1333" src="media/ss-4-s.webp" srcset="media/ss-4-s.webp 360w,media/ss-4.webp 600w" sizes="(min-width:960px) 15vw,30vw" alt="Level map with a winding stone path"></a>
+    <span hidden><a data-g="ss" data-cap="An early board at the barn" href="media/ss-2.webp">An early board</a><a data-g="ss" data-cap="A later board at the bridge" href="media/ss-3.webp">A later board</a></span>
+   </div>
+ </div>
+</article>
+
+<article id="testing-playground" style="--c:#1fc780" data-shape="waves" data-color="#1fc780" data-next="Scroll for my experience">
+ <div class="say">
+  <p class="state">Playable experience, not released</p>
+  <h2>Testing Playground</h2>
+  <p class="kind">Terrain study in Unity. Personal experiment.</p>
+  <p class="lead">I built this playground to experiment with terrain, realtime animations and lighting.</p>
+  <ul><li>A path that looks clear from above can disappear behind a ridge. I like checking the same space from the player’s point of view.</li></ul>
+  <div class="btns"><button class="btn" data-open="tp" type="button">Watch the video</button><a class="btn line" href="https://www.linkedin.com/feed/update/urn:li:activity:7458385015526166528/">See the LinkedIn post</a></div>
+ </div>
+ <div class="media">
+   <div class="wide" data-anchor>
+    <a class="card" data-g="tp" data-video data-cap="Terrain, animation and lighting tests" href="media/testing-playground.mp4"><img decoding="async" loading="lazy" width="1000" height="780" src="media/tp-cover.webp" alt="Play the video: a red truck on a stone road below a giant glowing creature"></a>
+   </div>
+ </div>
+</article>
+
+<section class="work" id="experience" style="--c:#c9d6ff" data-shape="helix" data-color="#c9d6ff" data-next="Scroll to get in touch">
+ <div class="say">
+  <h2>Experience</h2>
+  <div class="jobs">
+   <div>
+    <h3>Game Designer, ADRO Games</h3>
+    <p class="when">Nov 2025 to Nov 2026, full-time</p>
+    <ul>
+     <li>Led narrative and level design for a 3D side-scrolling puzzle platformer. Mapped story beats to the player’s route through each level.</li>
+     <li>Built dialogue sequences in Unity with Pixel Crushers Dialogue System.</li>
+     <li>Designed power-ups, placed collectibles and balanced the in-game economy.</li>
+     <li>Prototyped mechanics and helped build a level editor that turned grid layouts into JSON data and PNG previews.</li>
+    </ul>
+   </div>
+   <div>
+    <h3>Level Designer Intern, ADRO Games</h3>
+    <p class="when">May 2025 to Oct 2025</p>
+    <ul>
+     <li>Built and dressed levels in Unity, using platforms and scenery to guide players through puzzles.</li>
+     <li>Developed story ideas with the team and revised layouts based on feedback.</li>
+    </ul>
+   </div>
+  </div>
+  <h2>Skills</h2>
+  <dl>
+   <div><dt>Game design</dt><dd>Level design, puzzle design, narrative design, progression, economy balancing and playtesting</dd></div>
+   <div><dt>Technical design</dt><dd>Gameplay prototyping, custom editor tools, camera behaviour and mobile haptics</dd></div>
+   <div><dt>Engine and code</dt><dd>Unity, C#, C++</dd></div>
+   <div><dt>Production tools</dt><dd>Pixel Crushers Dialogue System, Google Play Console, AdMob</dd></div>
+  </dl>
+  <h2>Education</h2>
+  <dl>
+   <div><dt>Master’s in Game Technology</dt><dd>Backstage Pass Institute of Gaming, 2025 to 2026</dd></div>
+   <div><dt>B.Tech in Electronics and Communication Engineering</dt><dd>Anurag University, 2020 to 2024</dd></div>
+  </dl>
+ </div>
+ <div class="space" data-anchor></div>
+</section>
+
+<section class="end" id="contact" data-shape="ball" data-color="#f3f3f7">
+ <div class="say">
+  <h2>Get in touch</h2>
+  <a class="mail" href="mailto:karthikreddykancharla23@gmail.com">karthikreddykancharla23@gmail.com</a>
+  <p>Hyderabad, India</p>
+  <div class="btns"><button class="btn" id="copy" type="button">Copy email</button></div>
+ </div>
+ <div class="space" data-anchor></div>
+</section>
+</main>
+
+<a id="next" href="#whip-away"><span>Scroll down to see all 4 games</span><i aria-hidden="true"></i></a>
+<button id="pause" type="button" aria-pressed="false" aria-label="Pause the animation" title="Pause the animation"></button>
+
+<div id="aim" aria-hidden="true"></div><div id="dot" aria-hidden="true"></div>
+
+<dialog id="view" aria-labelledby="vt">
+ <div class="bar"><h2 id="vt"></h2><button type="button" id="close">Close</button></div>
+ <div id="stage"></div>
+ <div class="bar"><button type="button" id="prev">Previous</button><p id="cap" aria-live="polite"></p><button type="button" id="after">Next</button></div>
+</dialog>
+</body>
+</html>
